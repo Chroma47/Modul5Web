@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azmi Muzhaffar | Editor & Content Creator</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS Box Sizing - mengatur ukuran elemen dengan benar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+        }
+        
+        /* CSS Gradients pada background header */
+        .gradient-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 5s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* CSS Gradients pada button */
+        .btn-gradient {
+            background: linear-gradient(45deg, #e94560, #533483, #0f3460);
+            background-size: 200% 200%;
+            border: none;
+            transition: all 0.3s ease;
+            animation: btnGradientShift 3s ease infinite;
+        }
+        
+        @keyframes btnGradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .btn-gradient:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        /* CSS Rounded Corners pada card */
+        .rounded-card {
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        /* CSS Shadow Effects pada card */
+        .shadow-effect {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .shadow-effect:hover {
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        /* CSS Rounded Corners pada gambar profil */
+        .rounded-img {
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        /* CSS 2D Transforms - scale pada card saat hover */
+        .transform-scale {
+            transition: transform 0.3s ease;
+        }
+        
+        .transform-scale:hover {
+            transform: scale(1.03);
+        }
+        
+        /* CSS 2D Transforms - rotate pada gambar saat hover */
+        .transform-rotate:hover {
+            transform: rotate(5deg) scale(1.05);
+        }
+        
+        /* CSS 2D Transforms - translate pada button sosial media */
+        .social-icon {
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+        
+        /* CSS Tooltip murni (tanpa Bootstrap Tooltip) */
+        .tooltip-custom {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+        }
+        
+        .tooltip-custom .tooltip-text {
+            visibility: hidden;
+            width: 250px;
+            background: linear-gradient(135deg, #e94560, #533483);
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+            padding: 8px 12px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -125px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 14px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .tooltip-custom .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #533483 transparent transparent transparent;
+        }
+        
+        .tooltip-custom:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        /* CSS Rounded Corners pada footer */
+        .rounded-footer {
+            border-radius: 30px 30px 0 0;
+        }
+        
+        /* Styling tambahan untuk card portfolio */
+        .portfolio-card {
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .portfolio-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        /* Skill level badges */
+        .skill-badge {
+            background: linear-gradient(135deg, #e94560, #533483);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: inline-block;
+            margin: 3px;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-section {
+                text-align: center;
+            }
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #e94560, #533483);
+            border-radius: 10px;
+        }
+        
+        /* Warna khusus untuk teks gradient */
+        .gradient-text {
+            background: linear-gradient(135deg, #e94560, #533483);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .youtube-icon {
+            color: #FF0000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. KOMPONEN NAVBAR (Bootstrap) -->
+    <nav class="navbar navbar-expand-lg navbar-dark gradient-header fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-edit me-2"></i>Azmi Muzhaffar
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#portfolio">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section dengan Gradient Header -->
+    <section id="home" class="gradient-header text-white py-5 mt-5">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-md-8 hero-section">
+                    <!-- Tooltip CSS Murni pada nama -->
+                    <div class="tooltip-custom">
+                        <h1 class="display-3 fw-bold">Hi, I'm <span class="text-warning">Azmi Muzhaffar</span></h1>
+                        <span class="tooltip-text">👋 Full name: Azmi Muzhaffar Aunurrahman</span>
+                    </div>
+                    <p class="lead mt-3">An <strong>Editor & Designer Enthusiast</strong> | <strong>Content Creator</strong> on YouTube | <strong>UI Enthusiast</strong></p>
+                    <p class="mt-2">I love creating visual content, editing videos, and designing beautiful interfaces!</p>
+                    <!-- 2. KOMPONEN BUTTON (Bootstrap) dengan Gradient -->
+                    <a href="#portfolio" class="btn btn-gradient text-white btn-lg mt-3 me-2">
+                        <i class="fas fa-play-circle me-2"></i>View My Work
+                    </a>
+                    <a href="#contact" class="btn btn-outline-light btn-lg mt-3">
+                        <i class="fas fa-envelope me-2"></i>Contact Me
+                    </a>
+                </div>
+                <div class="col-md-4 text-center">
+                    <!-- CSS Rounded Corners & Shadow Effects pada gambar -->
+                    <!-- Ganti "FotoDiri.jpg" dengan path file foto Anda yang sebenarnya -->
+                    <img src="FotoDiriCopy.jpg" alt="Azmi Muzhaffar" 
+                         class="img-fluid rounded-img shadow-effect transform-rotate" 
+                         style="width: 250px; height: 250px; object-fit: cover; border: 4px solid white;"
+                         onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Azmi+Muzhaffar&background=e94560&color=fff&size=250';">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">About <span class="gradient-text">Me</span></h2>
+                <div class="border-bottom w-25 mx-auto" style="height: 3px; background: linear-gradient(135deg, #e94560, #533483);"></div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-12">
+                    <div class="card rounded-card shadow-effect border-0 p-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h3 class="fw-bold mb-3"><i class="fas fa-user-edit me-2 gradient-text"></i> Who Am I?</h3>
+                                <p class="lead">I am a college student studying at <strong class="gradient-text">PENS (Politeknik Elektronika Negeri Surabaya)</strong>. I am an independent editor, designer, and content creator.</p>
+                                <p>I'm passionate about visual storytelling through video editing and design. While I focus more on <strong>UI (User Interface) design</strong>, I'm continuously learning about UX to create better experiences. As a content creator on YouTube, I enjoy sharing my creative journey and connecting with like-minded individuals.</p>
+                                <div class="mt-4">
+                                    <h5><i class="fas fa-map-marker-alt me-2 gradient-text"></i> Location</h5>
+                                    <p>Semampir Tengah No. 25, Surabaya, Indonesia</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <i class="fas fa-graduation-cap fa-4x gradient-text mb-3"></i>
+                                <h5>Student at PENS</h5>
+                                <p>Class of 2024</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">My <span class="gradient-text">Skills</span></h2>
+                <div class="border-bottom w-25 mx-auto" style="height: 3px; background: linear-gradient(135deg, #e94560, #533483);"></div>
+                <p class="mt-3 text-muted">What I do best</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card rounded-card shadow-effect transform-scale h-100 border-0">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-video fa-3x mb-3" style="color: #e94560;"></i>
+                            <h5 class="card-title fw-bold">Video Editing</h5>
+                            <p class="card-text">Experienced in creating engaging video content for YouTube using professional editing tools.</p>
+                            <div>
+                                <span class="skill-badge">Premiere Pro</span>
+                                <span class="skill-badge">DaVinci Resolve</span>
+                                <span class="skill-badge">After Effects</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card rounded-card shadow-effect transform-scale h-100 border-0">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-palette fa-3x mb-3" style="color: #533483;"></i>
+                            <h5 class="card-title fw-bold">Graphic Design</h5>
+                            <p class="card-text">Creating stunning visuals, thumbnails, and branding materials for social media.</p>
+                            <div>
+                                <span class="skill-badge">Photoshop</span>
+                                <span class="skill-badge">Illustrator</span>
+                                <span class="skill-badge">Figma</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card rounded-card shadow-effect transform-scale h-100 border-0">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-paint-brush fa-3x mb-3" style="color: #0f3460;"></i>
+                            <h5 class="card-title fw-bold">UI Design</h5>
+                            <p class="card-text">Designing beautiful and intuitive user interfaces (UI) for websites and applications.</p>
+                            <div>
+                                <span class="skill-badge">Figma</span>
+                                <span class="skill-badge">Adobe XD</span>
+                                <span class="skill-badge">Sketch</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Skill Level Note -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="alert alert-light rounded-card shadow-effect border-0">
+                        <i class="fas fa-info-circle gradient-text me-2"></i>
+                        <strong>Note:</strong> I'm skilled in UI (User Interface) design, but I'm still learning and improving my UX (User Experience) skills!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio / Content Creation Section -->
+    <section id="portfolio" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Content <span class="gradient-text">Showcase</span></h2>
+                <div class="border-bottom w-25 mx-auto" style="height: 3px; background: linear-gradient(135deg, #e94560, #533483);"></div>
+                <p class="mt-3 text-muted">Some of my creative works and projects</p>
+            </div>
+            
+            <!-- Grid Portfolio dengan Cards -->
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card rounded-card shadow-effect portfolio-card border-0 h-100">
+                        <img src="https://picsum.photos/id/20/400/300" class="card-img-top rounded-top-4" alt="YouTube Thumbnail Design" style="border-radius: 20px 20px 0 0; height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">YouTube Thumbnail Design</h5>
+                            <p class="card-text text-muted">Eye-catching thumbnails designed for high click-through rates on YouTube content.</p>
+                            <button class="btn btn-gradient text-white" data-bs-toggle="tooltip" data-bs-placement="top" title="View thumbnail design samples">
+                                <i class="fas fa-eye me-1"></i>View Work
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card rounded-card shadow-effect portfolio-card border-0 h-100">
+                        <img src="https://picsum.photos/id/26/400/300" class="card-img-top rounded-top-4" alt="Video Editing Project" style="border-radius: 20px 20px 0 0; height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Video Editing Portfolio</h5>
+                            <p class="card-text text-muted">Compilation of edited videos including vlogs, tutorials, and cinematic content.</p>
+                            <button class="btn btn-gradient text-white" data-bs-toggle="tooltip" data-bs-placement="top" title="Watch video editing samples">
+                                <i class="fab fa-youtube me-1"></i>Watch
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card rounded-card shadow-effect portfolio-card border-0 h-100">
+                        <img src="https://picsum.photos/id/91/400/300" class="card-img-top rounded-top-4" alt="UI Design Project" style="border-radius: 20px 20px 0 0; height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">UI Design Projects</h5>
+                            <p class="card-text text-muted">Modern and clean user interface designs for mobile apps and websites.</p>
+                            <button class="btn btn-gradient text-white" data-bs-toggle="tooltip" data-bs-placement="top" title="View UI design portfolio">
+                                <i class="fas fa-external-link-alt me-1"></i>View Design
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Get In <span class="gradient-text">Touch</span></h2>
+                <div class="border-bottom w-25 mx-auto" style="height: 3px; background: linear-gradient(135deg, #e94560, #533483);"></div>
+                <p class="mt-3 text-muted">Let's connect and collaborate! Reach out to me through social media or email</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card rounded-card shadow-effect border-0 p-4">
+                        <h4 class="mb-4 fw-bold"><i class="fas fa-address-card me-2 gradient-text"></i> Contact Information</h4>
+                        <div class="mb-3">
+                            <i class="fas fa-envelope fa-fw me-3" style="color: #e94560; font-size: 1.2rem;"></i>
+                            <span>muzhaffarismuzhaffar@gmail.com</span>
+                        </div>
+                        <div class="mb-3">
+                            <i class="fas fa-phone fa-fw me-3" style="color: #e94560; font-size: 1.2rem;"></i>
+                            <span>+62 899 2290 409</span>
+                        </div>
+                        <div class="mb-3">
+                            <i class="fas fa-map-marker-alt fa-fw me-3" style="color: #e94560; font-size: 1.2rem;"></i>
+                            <span>Semampir Tengah No. 25, Surabaya, Indonesia</span>
+                        </div>
+                        <div class="mt-4">
+                            <h5 class="fw-bold mb-3">Follow Me</h5>
+                            <!-- CSS 2D Transforms - translate pada sosial media icons -->
+                            <a href="https://x.com/ChromaXLVII" target="_blank" class="social-icon me-3" style="font-size: 2rem; color: #1DA1F2;">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="https://www.instagram.com/versal_reversed" target="_blank" class="social-icon me-3" style="font-size: 2rem; color: #E4405F;">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" target="_blank" class="social-icon me-3" style="font-size: 2rem; color: #FF0000;">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                            <a href="#" class="social-icon" style="font-size: 2rem; color: #333;">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card rounded-card shadow-effect border-0 p-4">
+                        <h4 class="mb-4 fw-bold"><i class="fas fa-paper-plane me-2 gradient-text"></i> Send Me a Message</h4>
+                        <form>
+                            <div class="mb-3">
+                                <input type="text" class="form-control" placeholder="Your Name" style="border-radius: 10px;">
+                            </div>
+                            <div class="mb-3">
+                                <input type="email" class="form-control" placeholder="Your Email" style="border-radius: 10px;">
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" rows="4" placeholder="Your Message" style="border-radius: 10px;"></textarea>
+                            </div>
+                            <!-- Button dengan Gradient -->
+                            <button type="submit" class="btn btn-gradient text-white w-100 py-2">
+                                <i class="fas fa-paper-plane me-2"></i>Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- YouTube Channel Section -->
+    <section class="py-4 bg-light">
+        <div class="container">
+            <div class="card rounded-card shadow-effect border-0 p-4 text-center">
+                <i class="fab fa-youtube fa-3x mb-3 youtube-icon"></i>
+                <h3 class="fw-bold">Check Out My YouTube Channel!</h3>
+                <p class="mb-3">I create content about design, editing tutorials, and creative journeys.</p>
+                <div>
+                    <a href="#" class="btn btn-gradient text-white btn-lg">
+                        <i class="fab fa-youtube me-2"></i>Subscribe to My Channel
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer dengan Rounded Corners -->
+    <footer class="gradient-header text-white pt-5 pb-4 rounded-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-edit me-2"></i>Azmi Muzhaffar</h5>
+                    <p>Editor | Designer | Content Creator</p>
+                    <p class="small">"Creating visual stories that inspire and connect"</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-white text-decoration-none">Home</a></li>
+                        <li><a href="#about" class="text-white text-decoration-none">About</a></li>
+                        <li><a href="#skills" class="text-white text-decoration-none">Skills</a></li>
+                        <li><a href="#portfolio" class="text-white text-decoration-none">Portfolio</a></li>
+                        <li><a href="#contact" class="text-white text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Social</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="https://x.com/ChromaXLVII" target="_blank" class="text-white text-decoration-none">Twitter/X</a></li>
+                        <li><a href="https://www.instagram.com/versal_reversed" target="_blank" class="text-white text-decoration-none">Instagram</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-3 bg-light">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2024 Azmi Muzhaffar Aunurrahman | Built with <i class="fas fa-heart text-danger"></i> using Bootstrap</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS + Popper untuk Tooltip -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Inisialisasi Bootstrap Tooltip (untuk komponen Button pada portfolio)
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        });
+        
+        // Smooth scrolling untuk anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
